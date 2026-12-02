@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotiza tu Evento - Casa Hojaldre</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#FFF7ED;padding:20px;color:#1c1917}
+  header{text-align:center;background:#EA580C;color:white;padding:30px;border-radius:20px;margin-bottom:20px}
+  header h1{font-size:32px} header p{opacity:.9}
+  .container{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 380px;gap:20px}
+  .card{background:white;padding:20px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+  h2{margin-bottom:15px;color:#EA580C}
+  label{font-weight:600;font-size:14px;display:block;margin-top:12px}
+  input,select,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-top:5px;font-size:15px}
+  .grid-paquetes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+  .paquete{border:2px solid #eee;border-radius:12px;padding:12px;cursor:pointer;transition:.2s}
+  .paquete:hover{border-color:#EA580C}
+  .paquete.seleccionado{border-color:#EA580C;background:#FFF7ED}
+  .paquete h3{font-size:15px} .paquete p{font-size:13px;color:#666;margin:5px 0}
+  .paquete b{color:#EA580C;font-size:16px}
+  .paquete input{width:60px;margin-top:8px}
+  .ticket{position:sticky;top:20px}
+  .ticket-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #ddd;font-size:14px}
+  .total{font-size:24px;font-weight:bold;display:flex;justify-content:space-between;margin-top:15px}
+  button{width:100%;padding:13px;border:none;border-radius:12px;background:#16A34A;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:15px}
+  button.secundario{background:#EA580C}
+  @media(max-width:800px){.container{grid-template-columns:1fr} .grid-paquetes{grid-template-columns:1fr}}
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+  }
+  .btn-regresar{
+    background:white !important;
+    color:#EA580C !important;
+    border:none;
+    padding:8px 14px;
+    border-radius:50px;
+    font-weight:bold;
+    font-size:14px;
+    cursor:pointer;
+    width:auto !important;
+    margin:0 !important;
+    flex-shrink:0;
+  }
+  header h1{
+    margin:0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="btn-regresar" onclick="history.back()">← Regresar</button>
+  <h1>🥐 Casa Hojaldres - Cotiza tu Evento</h1>
+  <p>Arma tu pedido y recibe tu ticket al instante</p>
+</header>
+
+<div class="container">
+  <!-- FORMULARIO -->
+  <div class="card">
+    <h2>1. Datos del Cliente y Evento</h2>
+    <label>Nombre completo</label>
+    <input type="text" id="nombre" placeholder="Ej: Juan Pérez">
+    <label>Teléfono / WhatsApp</label>
+    <input type="tel" id="telefono" placeholder="Ej: 272 123 4567">
+    <label>Fecha del evento</label>
+    <input type="date" id="fecha">
+    <label>Hora del evento</label>
+    <input type="time" id="hora">
+    <label>Lugar del evento</label>
+    <input type="text" id="lugar" placeholder="Ej: Salón Los Pinos, Río Blanco">
+    <label>No. de invitados (aprox)</label>
+    <input type="number" id="invitados" placeholder="Ej: 50">
+    <label>Notas / Alergias</label>
+    <textarea id="notas" rows="2" placeholder="Ej: Sin picante, entrega 1 hora antes"></textarea>
+
+    <h2 style="margin-top:25px">2. Elige tu Paquete(s)</h2>
+    <p style="font-size:13px;color:#666">Puedes elegir varios paquetes. 2 paquetes por cada preparación.</p>
+    <div class="grid-paquetes" id="listaPaquetes"></div>
+  </div>
+
+  <!-- TICKET -->
+  <div class="card ticket">
+    <h2>🧾 Ticket Digital</h2>
+    <div id="datosTicket" style="font-size:14px;color:#444">Llena tus datos para ver tu ticket...</div>
+    <hr style="margin:12px 0">
+    <div id="detalleTicket"><p style="color:#999">Aún no has elegido paquetes</p></div>
+    <div class="total"><span>Total:</span> <span id="total">$0.00</span></div>
+    <p style="font-size:12px;color:#888;margin-top:5px">* Precio incluye preparación y entrega local. Anticipo del 50% para apartar fecha. No olvides guardar o imprimir tu ticket.</p>
+    <button class="secundario" onclick="generarTicket()">Generar Ticket / Actualizar</button>
+    <button onclick="enviarWhatsApp()">Enviar por WhatsApp 📲</button>
+    <button onclick="window.print()" style="background:#333">Imprimir / Guardar PDF</button>
+  </div>
+</div>
+
+<script>
+const paquetes = [
+  // 1. Jamón y Queso
+  {id:1, nombre:"Jamón y Queso - Básico", prep:"Jamón y Queso", desc:"50 pzas. Ideal para 25 personas", precio:1200},
+  {id:2, nombre:"Empanada", prep:"Jamón y Queso", desc:"100 pzas. Ideal para 50 personas", precio:1300},
+  // 2. Pollo
+  {id:3, nombre:"Bollitos", prep:"Mole y pollo", desc:"50 pzas. Mole y pollo", precio:750},
+  {id:4, nombre:"Chile enhojaldrado", prep:"Atún mexicana", desc:"100 pzas. Atún a la mexicana", precio:1500},
+  // 3. Atún
+  {id:5, nombre:"Pambacito relleno", prep:"Frijoles y chorizo con Jamón", desc:"100 pzas.", precio:2000},
+  {id:6, nombre:"Barquillo", prep:"Manjar", desc:"100 pzas.", precio:1200},
+  // 4. Picadillo
+  {id:7, nombre:"Rollitos", prep:"Fresa o piña", desc:"50 pzas.", precio:750},
+  {id:8, nombre:"Banderilla", prep:"Dulce", desc:"100 pzas.", precio:1000},
+  // 5. Rajas con Crema
+  {id:9, nombre:"Deditos", prep:"Salchicha", desc:"100 pzas.", precio:1000},
+];
+
+let seleccionados = {};
+
+const contenedor = document.getElementById('listaPaquetes');
+paquetes.forEach(p=>{
+  const div = document.createElement('div');
+  div.className='paquete';
+  div.innerHTML=`<h3>${p.nombre}</h3><p>${p.desc}</p><b>$${p.precio} MXN</b><br><label>Cantidad:</label><input type="number" min="0" value="0" onchange="cambiarCantidad(${p.id}, this.value, this)">`;
+  div.onclick=(e)=>{ if(e.target.tagName!=='INPUT'){ const inp=div.querySelector('input'); inp.value = inp.value==0?1:inp.value; cambiarCantidad(p.id, inp.value, inp);} };
+  contenedor.appendChild(div);
+});
+
+function cambiarCantidad(id, cant, input){
+  cant = parseInt(cant)||0;
+  if(cant>0){ seleccionados[id]=cant; input.closest('.paquete').classList.add('seleccionado'); }
+  else{ delete seleccionados[id]; input.closest('.paquete').classList.remove('seleccionado'); }
+  generarTicket();
+}
+
+function generarTicket(){
+  const nombre=document.getElementById('nombre').value||'---';
+  const tel=document.getElementById('telefono').value||'---';
+  const fecha=document.getElementById('fecha').value||'---';
+  const hora=document.getElementById('hora').value||'---';
+  const lugar=document.getElementById('lugar').value||'---';
+  const invitados=document.getElementById('invitados').value||'---';
+  const notas=document.getElementById('notas').value||'Sin notas';
+
+  document.getElementById('datosTicket').innerHTML=`<b>Cliente:</b> ${nombre}<br><b>Tel:</b> ${tel}<br><b>Fecha:</b> ${fecha} - ${hora}<br><b>Lugar:</b> ${lugar}<br><b>Invitados:</b> ${invitados}<br><b>Notas:</b> ${notas}`;
+
+  let html=''; let total=0;
+  for(let id in seleccionados){
+    let p=paquetes.find(x=>x.id==id);
+    let cant=seleccionados[id];
+    let sub=p.precio*cant;
+    total+=sub;
+    html+=`<div class="ticket-line"><span>${p.nombre} x${cant}</span><span>$${sub}</span></div>`;
+  }
+  if(!html) html='<p style="color:#999">Aún no has elegido paquetes</p>';
+  document.getElementById('detalleTicket').innerHTML=html;
+  document.getElementById('total').innerText='$'+total.toLocaleString('es-MX')+'.00';
+  return total;
+}
+
+function enviarWhatsApp(){
+  let total=generarTicket();
+  let msg=`Hola! Quiero cotizar mi evento:%0A%0ANombre: ${document.getElementById('nombre').value}%0AFecha: ${document.getElementById('fecha').value} ${document.getElementById('hora').value}%0ALugar: ${document.getElementById('lugar').value}%0AInvitados: ${document.getElementById('invitados').value}%0A%0APedido:%0A`;
+  for(let id in seleccionados){ let p=paquetes.find(x=>x.id==id); msg+=`- ${p.nombre} x${seleccionados[id]} = $${p.precio*seleccionados[id]}%0A`; }
+  msg+=`%0ATOTAL: $${total}%0ANotas: ${document.getElementById('notas').value}`;
+  // CAMBIA ESTE NÚMERO POR EL TUYO
+  window.open(`https://wa.me/522723141906?text=${msg}`, '_blank');
+}
+</script>
+</body>
+</html>

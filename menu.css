@@ -1,0 +1,100 @@
+header {
+    background-color: #8B4513; /* café panadería */
+    color: white;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+}
+/* BOTONES DEL HEADER - Monse & Masa */
+.botones-header{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.botones-header a{
+  text-decoration:none;
+  font-weight:800;
+  font-size:16px;
+  padding:13px 22px;
+  border-radius:999px;
+  transition:0.2s;
+  display:inline-block;
+}
+
+/* Botón principal - Cotizar */
+.btn-principal{
+  background:#ffd166;
+  color:#2b1d12;
+  box-shadow:0 6px 0 #c99a1e, 0 10px 20px rgba(0,0,0,0.25);
+}
+
+.btn-principal:hover{
+  transform:translateY(-2px);
+  background:#ffe08a;
+  box-shadow:0 8px 0 #c99a1e, 0 12px 22px rgba(0,0,0,0.25);
+}
+
+.btn-principal:active{
+  transform:translateY(4px);
+  box-shadow:0 2px 0 #c99a1e;
+}
+
+/* Botón secundario - Regresar */
+.btn-secundario{
+  background:#ffd166;
+  color:#2b1d12;
+  box-shadow:0 6px 0 #c99a1e, 0 10px 20px rgba(0,0,0,0.25);
+}
+
+.btn-secundario:hover{
+  transform:translateY(-2px);
+  background:#ffe08a;
+  box-shadow:0 8px 0 #c99a1e, 0 12px 22px rgba(0,0,0,0.25);
+}
+
+.btn-secundario:active{
+  transform:translateY(4px);
+  box-shadow:0 2px 0 #c99a1e;
+}
+
+.menu {
+    display: flex; /* Esto los pone uno al lado del otro */
+    gap: 20px; /* Espacio entre tarjetas */
+    flex-wrap: wrap; /* Si no caben, bajan solas */
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.tarjeta {
+    background-color: white;
+    width: 250px;
+    border-radius: 15px; /* Bordes redondeados */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Sombríta chida */
+    overflow: hidden; /* Para que la imagen no se salga */
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Para que la imagen no se deforme */
+}
+
+.precio {
+    color: green;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.tarjeta button {
+    background-color: #ff8c00;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}

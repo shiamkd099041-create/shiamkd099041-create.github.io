@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizar Evento - Hojaldres</title>
+    <link rel="stylesheet" href="cotizar.css">
+</head>
+<body>
+
+<header class="top">
+  <a href="index.html" class="volver">← Volver a Hojaldres</a>
+  <h1>Cotiza tu evento 🥐</h1>
+  <p>Dinos qué quieres, para cuándo y para cuántas personas.<br>Te armamos tu pedido sin compromiso.</p>
+</header>
+
+<main class="contenedor">
+
+  <!-- FORMULARIO -->
+  <form class="form" id="formCotizar">
+
+    <h2>1. Tus datos</h2>
+    <div class="grid-2">
+      <div>
+        <label>Nombre completo *</label>
+        <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
+      </div>
+      <div>
+        <label>WhatsApp *</label>
+        <input type="tel" id="telefono" placeholder="Ej: 229 123 4567" required>
+      </div>
+    </div>
+
+    <label>¿Dónde es el evento?</label>
+    <input type="text" id="lugar" placeholder="Ej: Colonia Centro, Veracruz">
+
+    <h2>2. Tu evento</h2>
+    <div class="grid-2">
+      <div>
+        <label>Fecha del evento *</label>
+        <input type="date" id="fecha" required>
+      </div>
+      <div>
+        <label>Hora de entrega</label>
+        <input type="time" id="hora" value="12:00">
+      </div>
+    </div>
+
+    <label>Tipo de evento *</label>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="tipo" value="Cumpleaños" checked> 🎂 Cumpleaños</label>
+      <label class="chip"><input type="radio" name="tipo" value="Boda"> 💍 Boda</label>
+      <label class="chip"><input type="radio" name="tipo" value="XV Años"> 👑 XV Años</label>
+      <label class="chip"><input type="radio" name="tipo" value="Empresa"> 🏢 Empresa</label>
+      <label class="chip"><input type="radio" name="tipo" value="Otro"> ✨ Otro</label>
+    </div>
+
+    <label>¿Para cuántas personas? *</label>
+    <input type="range" id="personas" min="10" max="300" step="10" value="50" oninput="actualizar()">
+    <p class="personas-text">👥 <b id="personasValor">50</b> personas</p>
+
+    <h2>3. ¿Qué quieres pedir?</h2>
+    <p class="sub">Elige lo que quieres y la cantidad. El precio se calcula solo.</p>
+
+    <div class="productos">
+      <div class="prod">
+        <div>
+          <h3>Hojaldre de jamón y queso</h3>
+          <p>$25 c/u </p>
+        </div>
+        <div class="contador">
+          <button type="button" onclick="cambiar('clasico', -1)">-</button>
+          <span id="cant-clasico">0</span>
+          <button type="button" onclick="cambiar('clasico', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div>
+          <h3>Empanaditas</h3>
+          <p>$30 c/u </p>
+        </div>
+        <div class="contador">
+          <button type="button" onclick="cambiar('empanada', -1)">-</button>
+          <span id="cant-empanada">0</span>
+          <button type="button" onclick="cambiar('empanada', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div>
+          <h3>Bollitos de mole con pollo</h3>
+          <p>$30 c/u </p>
+        </div>
+        <div class="contador">
+          <button type="button" onclick="cambiar('mole', -1)">-</button>
+          <span id="cant-mole">0</span>
+          <button type="button" onclick="cambiar('mole', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div>
+          <h3>Chile hojaldrado</h3>
+          <p>$28 c/u </p>
+        </div>
+        <div class="contador">
+          <button type="button" onclick="cambiar('chile', -1)">-</button>
+          <span id="cant-queso">0</span>
+          <button type="button" onclick="cambiar('chile', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div>
+          <h3>Pambacitos rellenos</h3>
+          <p>$30 c/u </p>
+        </div>
+        <div class="contador">
+          <button type="button" onclick="cambiar('Pambacitos', -1)">-</button>
+          <span id="cant-fresa">0</span>
+          <button type="button" onclick="cambiar('pambacitos', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div>
+          <h3>Barquillo</h3>
+          <p>$30 c/u </p>
+        </div>
+        <div class="contador">
+          <button type="button" onclick="cambiar('manjar', -1)">-</button>
+          <span id="cant-fresa">0</span>
+          <button type="button" onclick="cambiar('manjar', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div>
+          <h3>Rollitos de fresa o piña</h3>
+          <p>$30 c/u </p>
+        </div>
+        <div class="contador">
+          <button type="button" onclick="cambiar('piña', -1)">-</button>
+          <span id="cant-fresa">0</span>
+          <button type="button" onclick="cambiar('piña', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div>
+          <h3>Banderilla dulce</h3>
+          <p>$30 c/u </p>
+        </div>
+        <div class="contador">
+          <button type="button" onclick="cambiar('dulce', -1)">-</button>
+          <span id="cant-fresa">0</span>
+          <button type="button" onclick="cambiar('dulce', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div>
+          <h3>Deditos de salchicha</h3>
+          <p>$30 c/u </p>
+        </div>
+        <div class="contador">
+          <button type="button" onclick="cambiar('salchicha', -1)">-</button>
+          <span id="cant-fresa">0</span>
+          <button type="button" onclick="cambiar('salchicha', 1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <label>¿Algo especial? Alergias, mensaje, decoración...</label>
+    <textarea id="notas" rows="3" placeholder="Ej: Sin nuez por alergia, quiero que digan 'Feliz Cumpleaños Ana'..."></textarea>
+
+    <div class="resumen" id="resumen">
+      <h3>🧾 Tu resumen</h3>
+      <p id="resumenTexto">Aún no has elegido hojaldres.</p>
+      <p class="total">Total estimado: <span id="total">$0</span></p>
+      <p class="nota">* Es un estimado. Te confirmamos por WhatsApp el precio final y la disponibilidad.</p>
+    </div>
+
+    <button type="submit" class="btn-enviar">📱 Enviar cotización por WhatsApp</button>
+    <p class="aviso">Al enviar, se abrirá tu WhatsApp con todo tu pedido ya escrito. Solo le das enviar.</p>
+
+  </form>
+
+  <!-- LADO DERECHO / INFO -->
+  <aside class="info">
+    <div class="card-info">
+      <h3>¿Cómo funciona?</h3>
+      <p>1. Llenas el formulario<br>2. Te llega a WhatsApp<br>3. Te confirmamos en menos de 1 hora<br>4. Apartas con $200</p>
+    </div>
+    <div class="card-info alerta">
+      <h3>⚠️ Aparta con tiempo</h3>
+      <p>Para eventos de más de 100 personas, aparta mínimo <b>3 días antes</b>. Los fines de semana se llenan rápido.</p>
+    </div>
+    <div class="card-info">
+      <h3>📍 Entregas en Veracruz</h3>
+      <p>Centro, Boca del Río y zona norte. Pregunta si tu colonia tiene costo extra.</p>
+    </div>
+  </aside>
+
+</main>
+
+<script>
+let cantidades = { clasico:0, chocolate:0, fresa:0, queso:0 };
+let precios = { clasico:25, chocolate:30, fresa:30, queso:28 };
+let nombres = { clasico:"Hojaldre clásico", chocolate:"Hojaldre de chocolate", fresa:"Hojaldre de fresa", queso:"Hojaldre de queso" };
+
+function cambiar(tipo, cambio){
+  cantidades[tipo] = Math.max(0, cantidades[tipo] + cambio);
+  document.getElementById('cant-'+tipo).innerText = cantidades[tipo];
+  actualizar();
+}
+
+function actualizar(){
+  document.getElementById('personasValor').innerText = document.getElementById('personas').value;
+  let total = 0;
+  let texto = "";
+  for(let k in cantidades){
+    if(cantidades[k] > 0){
+      let sub = cantidades[k] * precios[k];
+      total += sub;
+      texto += `• ${cantidades[k]}x ${nombres[k]} = $${sub}\n`;
+    }
+  }
+  document.getElementById('total').innerText = "$" + total;
+  document.getElementById('resumenTexto').innerText = texto ? texto : "Aún no has elegido hojaldres.";
+}
+
+document.getElementById('formCotizar').addEventListener('submit', function(e){
+  e.preventDefault();
+  let nombre = document.getElementById('nombre').value;
+  let tel = document.getElementById('telefono').value;
+  let fecha = document.getElementById('fecha').value;
+  let hora = document.getElementById('hora').value;
+  let lugar = document.getElementById('lugar').value;
+  let personas = document.getElementById('personas').value;
+  let tipo = document.querySelector('input[name="tipo"]:checked').value;
+  let notas = document.getElementById('notas').value;
+  let total = document.getElementById('total').innerText;
+
+  let mensaje = `Hola! Quiero cotizar un evento 🥐%0A%0A` +
+  `*Nombre:* ${nombre}%0A` +
+  `*Tel:* ${tel}%0A` +
+  `*Evento:* ${tipo}%0A` +
+  `*Fecha:* ${fecha} a las ${hora}%0A` +
+  `*Lugar:* ${lugar}%0A` +
+  `*Personas:* ${personas}%0A%0A` +
+  `*Pedido:*%0A${document.getElementById('resumenTexto').innerText}%0A` +
+  `*Total estimado:* ${total}%0A%0A` +
+  `*Notas:* ${notas}`;
+
+  // CAMBIA ESTE NUMERO POR EL TUYO
+  let miNumero = "522291234567";
+  window.open(`https://wa.me/${miNumero}?text=${mensaje}`, '_blank');
+});
+actualizar();
+</script>
+
+</body>
+</html>
